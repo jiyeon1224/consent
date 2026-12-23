@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>뷰티 전자동의서 · DEMO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f3;color:#191719;font:16px/1.6 system-ui}main{max-width:600px;margin:auto;background:white;min-height:100vh}header{background:#141315;color:white;padding:26px}b,small{color:#cd1535}header b{color:#ff5367;letter-spacing:2px}h1{font-size:27px;margin:14px 0 0}form{padding:0 6% 32px}section{padding:18px 0;border-bottom:1px solid #ddd}h2{font-size:18px;margin:0 0 12px}input,select,button{font:inherit;accent-color:#bf1330}input:not([type]),select,button{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;background:white;color:#191719}input[type]{width:19px;height:19px;vertical-align:middle}canvas{border:1px dashed #aaa;width:100%;touch-action:none;border-radius:10px}button{cursor:pointer}button:last-child{background:#ba1030;color:white;border:none;margin-top:16px}#wipe{float:right;width:auto;padding:2px 10px;font-size:14px}header select{float:right;width:auto;padding:4px;font-size:14px}p{margin:8px 0}@media print{button,header select{display:none}header{color:black;background:white}section{break-inside:avoid}}
+</style>
+<main><header><select id="lang" aria-label="Language"><option>한국어</option><option>English</option><option>日本語</option><option>中文</option></select><b>✦ LULU.X</b><h1 id="titleText"></h1>NAIL & LASH　/　DEMO</header>
+<form autocomplete="off"><section><small id="notice"></small><h2><b>01　</b><label for="alias" id="who"></label></h2><input id="alias" required maxlength="24" pattern=".*\S.*"></section>
+<section><h2><b>02　</b><label for="service" id="what"></label></h2><select id="service"></select><p id="note"></p><label><input type="checkbox" required id="agree"> <span id="check"></span></label></section>
+<section><button type="button" id="wipe"></button><h2><b>03　</b><span id="sign"></span></h2><canvas width="1200" height="440"></canvas><small role="alert" id="error"></small></section><button id="save"></button></form></main>
+<script>
+// 언어별 문구 수정 • 항목 순서와 | 기호는 유지하세요.
+const copy=[
+'시술 전자 동의서|연습용입니다. 가명과 연습 서명만 사용해 주세요.|가명|관리 선택|젤네일/아크릴 연장/속눈썹 펌/속눈썹 연장|손톱과 주변 피부 상태를 확인해 주세요.|눈 주변의 불편함이 있으면 시술 전에 알려 주세요.|안내를 읽고 선택한 관리에 동의합니다.|연습 서명|지우기|인쇄 / PDF 저장|서명란에 선을 그려 주세요.',
+'Treatment consent|Demo only. Use a made-up name and a sample signature.|Alias|Service|Gel nails/Acrylic extensions/Lash lift/Lash extensions|Check your nails and surrounding skin.|Mention any eye discomfort before treatment.|I have read the notice and agree to the selected service.|Sample signature|Clear|Print / Save PDF|Draw a signature.',
+'施術同意書|練習用です。仮名と練習用の署名を使ってください。|仮名|メニュー|ジェルネイル/アクリルスカルプ/まつ毛パーマ/まつ毛エクステ|爪と周囲の皮膚の状態をご確認ください。|目元に違和感がある場合は施術前にお知らせください。|説明を読み、選択した施術に同意します。|練習用の署名|消去|印刷 / PDF保存|ご署名ください。',
+'美容服务同意书|仅供练习，请使用化名和模拟签名。|化名|选择项目|光疗美甲/水晶延长甲/烫睫毛/嫁接睫毛|请检查指甲和周围皮肤的状况。|如眼周不适，请在服务前告知。|我已阅读说明并同意所选服务。|模拟签名|清除|打印 / 保存 PDF|请签名。']
+const $=id=>document.getElementById(id),c=document.querySelector('canvas'),ctx=c.getContext('2d'),s=$('service')
+let t,active=null,signed=false
+function clearPad(){ctx.clearRect(0,0,1200,440);signed=false;active=null;$('error').textContent=''}
+function update(){$('note').textContent=t[s.selectedIndex<2?5:6];$('agree').checked=false;clearPad()}
+function render(){let i=$('lang').selectedIndex;t=copy[i].split('|');document.documentElement.lang=['ko','en','ja','zh'][i];['titleText','notice','who','what',null,null,null,'check','sign','wipe','save'].forEach((id,k)=>{if(id)$(id).textContent=t[k]});s.replaceChildren(...t[4].split('/').map(x=>new Option(x,x)));update()}
+$('lang').onchange=render;s.onchange=update;$('wipe').onclick=clearPad;render()
+function xy(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*1200/r.width,(e.clientY-r.top)*440/r.height]}
+c.onpointerdown=e=>{active=e.pointerId;c.setPointerCapture(active);ctx.beginPath();ctx.moveTo(...xy(e));ctx.lineWidth=5;ctx.lineCap='round'}
+c.onpointermove=e=>{if(e.pointerId===active){ctx.lineTo(...xy(e));ctx.stroke();signed=true;$('error').textContent=''}}
+c.onlostpointercapture=e=>{if(e.pointerId===active)active=null}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();if(signed)window.print();else $('error').textContent=t[11]}
+</script></html>
